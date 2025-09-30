@@ -45,14 +45,22 @@ export default function Payment({ fundingId, userId, amount, title, videoName, s
 
   // 결제 정보 입력 상태 관리
   const [paymentData, setPaymentData] = useState({
-    cardNumber1: '',
-    cardNumber2: '',
-    cardNumber3: '',
-    cardNumber4: '',
-    expiryDate: '',
+    // cardNumber1: '',
+    // cardNumber2: '',
+    // cardNumber3: '',
+    // cardNumber4: '',
+    // expiryDate: '',
     cvc: '',
     password: '',
-    birthDate: '',
+    // birthDate: '',
+    cardNumber1: '1001',
+    cardNumber2: '5808',
+    cardNumber3: '7431',
+    cardNumber4: '1679',
+    expiryDate: '12/25',
+    // cvc: '684',
+    // password: '11',
+    birthDate: '181210',
     termsAgreed: false,
   });
 
