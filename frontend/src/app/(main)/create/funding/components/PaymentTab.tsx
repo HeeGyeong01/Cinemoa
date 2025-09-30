@@ -40,7 +40,7 @@ export default function PaymentTab({ onNext, onPrev, fundingId, amount }: Paymen
     expiryDate: '12/25',
     // cvc: '684',
     // password: '11',
-    birthDate: '181210',
+    birthDate: '001210',
   });
 
   // 유효기간 입력 처리

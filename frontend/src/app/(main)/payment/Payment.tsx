@@ -60,7 +60,7 @@ export default function Payment({ fundingId, userId, amount, title, videoName, s
     expiryDate: '12/25',
     // cvc: '684',
     // password: '11',
-    birthDate: '181210',
+    birthDate: '001210',
     termsAgreed: false,
   });
 
@@ -137,14 +137,14 @@ export default function Payment({ fundingId, userId, amount, title, videoName, s
   const handleBackToStep1 = () => {
     setCurrentStep('step1');
     setPaymentData({
-      cardNumber1: '',
-      cardNumber2: '',
-      cardNumber3: '',
-      cardNumber4: '',
-      expiryDate: '',
+      cardNumber1: '1001',
+      cardNumber2: '5808',
+      cardNumber3: '7431',
+      cardNumber4: '1679',
+      expiryDate: '12/25',
       cvc: '',
       password: '',
-      birthDate: '',
+      birthDate: '001210',
       termsAgreed: false,
     });
   };
@@ -172,14 +172,20 @@ export default function Payment({ fundingId, userId, amount, title, videoName, s
     setShowFailureModal(false);
     setPaymentError('');
     setPaymentData({
-      cardNumber1: '',
-      cardNumber2: '',
-      cardNumber3: '',
-      cardNumber4: '',
-      expiryDate: '',
+      // cardNumber1: '',
+      cardNumber1: '1001',
+      // cardNumber2: '',
+      cardNumber2: '5808',
+      // cardNumber3: '',
+      cardNumber3: '7431',
+      // cardNumber4: '',
+      cardNumber4: '1679',
+      // expiryDate: '',
+      expiryDate: '12/25',
       cvc: '',
       password: '',
-      birthDate: '',
+      // birthDate: '',
+      birthDate: '001210',
       termsAgreed: false,
     });
   };
