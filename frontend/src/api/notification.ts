@@ -28,7 +28,7 @@ class NotificationSSEManager {
   connect(): Promise<void> {
     return new Promise((resolve, reject) => {
       try {
-        // 기존 연결이 있다면 먼저 닫기
+        // 기존 연결이 있다면 먼저 닫기 (새로고침 시에도 안전하게 처리)
         this.disconnect();
 
         // 로그인 상태 확인
@@ -148,6 +148,8 @@ const notificationSSEManager = new NotificationSSEManager();
 
 // SSE 연결 시작
 export const connectNotificationSSE = (): Promise<void> => {
+  // 기존 연결이 있다면 먼저 끊기
+  disconnectNotificationSSE();
   return notificationSSEManager.connect();
 };
 

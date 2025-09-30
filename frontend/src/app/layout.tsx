@@ -5,6 +5,7 @@ import QueryProvider from '@/providers/QueryProvider';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import GoogleAnalytics from '@/lib/GoogleAnalytics';
 import GA4Debugger from '@/components/debug/GA4Debugger';
+import TabSyncProvider from '@/components/sync/TabSyncProvider';
 const kakaoMapApiKey = process.env.NEXT_PUBLIC_KAKAO_MAP_API_KEY;
 
 export const metadata: Metadata = {
@@ -37,7 +38,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ''}>
           {/* 리액트 쿼리 */}
           <QueryProvider>
-            {children} {/* 각 그룹의 레이아웃이 여기에 들어감 */}
+            {/* 탭 간 상태 동기화 */}
+            <TabSyncProvider>
+              {children} {/* 각 그룹의 레이아웃이 여기에 들어감 */}
+            </TabSyncProvider>
           </QueryProvider>
         </GoogleOAuthProvider>
       </body>

@@ -5,10 +5,34 @@
  */
 
 import type { DetailData, ApiResponse } from '@/types/fundingDetail';
+import { connectNotificationSSE } from './notification';
+import { useNotificationStore } from '@/stores/notificationStore';
+import { useAuthStore } from '@/stores/authStore';
+
+// SSE 연결 상태 확인 및 재연결
+export const ensureSSEConnection = async (): Promise<void> => {
+  try {
+    const { user } = useAuthStore.getState();
+    const { isConnected } = useNotificationStore.getState();
+    
+    // 로그인된 사용자이고 SSE가 연결되지 않은 경우에만 재연결
+    if (user && user.userId && !isConnected) {
+      // console.log('🔔 SSE 연결이 끊어져 있음. 재연결 시도...');
+      await connectNotificationSSE();
+      console.log('🔔 SSE 재연결 완료');
+    }
+  } catch (error) {
+    console.error('🔔 SSE 재연결 실패:', error);
+    // SSE 재연결 실패해도 상세 조회는 계속 진행
+  }
+};
 
 // 펀딩 상세 조회 (userId 포함하면 개인화 정보 포함)
 export const getFundingDetail = async (fundingId: string, userId?: string): Promise<ApiResponse<DetailData>> => {
   try {
+    // SSE 연결 상태 확인 및 재연결
+    await ensureSSEConnection();
+    
     const searchParams = new URLSearchParams();
     if (userId) searchParams.set('userId', userId);
 
