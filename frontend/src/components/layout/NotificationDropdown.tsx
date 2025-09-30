@@ -25,8 +25,23 @@ export default function NotificationDropdown({ isMobile = false }: NotificationD
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isHovering, setIsHovering] = useState(false);
 
+  // 드롭다운 위치만을 위한 화면 너비 감지 로직
+  const [isNarrowScreen, setIsNarrowScreen] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsNarrowScreen(window.innerWidth < 440);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
   // hover 상태 관리
   useEffect(() => {
+    if (isNarrowScreen) return; // 모바일에서는 hover 로직 무시
     if (isHovering) {
       setIsOpen(true);
     } else {
@@ -38,7 +53,7 @@ export default function NotificationDropdown({ isMobile = false }: NotificationD
       }, 150);
       return () => clearTimeout(timer);
     }
-  }, [isHovering]);
+  }, [isHovering, isNarrowScreen]);
 
   const handleNotificationClick = (notification: NotificationEventDto) => {
     // 서버에 읽음 처리 (store 업데이트도 함께 처리됨)
@@ -111,11 +126,21 @@ export default function NotificationDropdown({ isMobile = false }: NotificationD
     <div className="relative !ml-1" ref={dropdownRef}>
       {/* 알림 아이콘 버튼 */}
       <button
-        onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
+        onMouseEnter={() => !isNarrowScreen && setIsHovering(true)}
+        onMouseLeave={() => !isNarrowScreen && setIsHovering(false)}
+        onClick={() => {
+          if (isNarrowScreen) setIsOpen(!isOpen);
+        }}
         className={`relative flex items-center justify-center rounded-full hover:bg-BG-1 transition-colors duration-200 ${isMobile ? 'w-6 h-6 p-1' : 'w-8 h-8 p-1.5'}`}
       >
-        <NotificationIcon width={isMobile ? 26 : 30} height={isMobile ? 26 : 30} stroke="#94A3B8" className="hover:stroke-primary transition-colors duration-200" />
+        <NotificationIcon
+          width={isMobile ? 26 : 30}
+          height={isMobile ? 26 : 30}
+          stroke="#94A3B8"
+          fill={isNarrowScreen && isOpen ? "#F8FAFC" : "none"} // 조건부 fill
+          className="hover:stroke-primary transition-colors duration-200"
+        />
+        {/* <NotificationIcon width={isMobile ? 26 : 30} height={isMobile ? 26 : 30} stroke="#94A3B8" className="hover:stroke-primary transition-colors duration-200" /> */}
         {/* 안 읽은 알림 배지 */}
         {hasUnread && (
           <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[#e83045] rounded-full border-2 border-[#e83045] flex items-center justify-center">
@@ -127,7 +152,11 @@ export default function NotificationDropdown({ isMobile = false }: NotificationD
       {/* 드롭다운 메뉴 */}
       {isOpen && (
         <div
-          className={`absolute right-0 mt-2 w-80 bg-BG-0 border border-BG-1 rounded-lg shadow-lg z-50 ${isMobile ? 'top-10' : 'top-12'}`}
+          className={`absolute mt-2 bg-BG-0 border border-BG-1 rounded-lg shadow-lg z-50
+            ${isNarrowScreen
+              ? 'top-10 left-1/2 -translate-x-1/2 w-[90vw] max-w-[360px]'
+              : 'top-12 right-0 w-80'}`}
+          style={isNarrowScreen ? { position: 'fixed' } : {}}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
         >
@@ -142,7 +171,12 @@ export default function NotificationDropdown({ isMobile = false }: NotificationD
           </div>
 
           {/* 알림 목록 */}
-          <div className="max-h-80 overflow-y-auto">
+          <div
+            className={`overflow-y-auto transition-all duration-300
+              ${showAllNotifications
+                ? 'max-h-[70vh]'
+                : 'max-h-80'}`}
+          >
             {notifications.length > 0 ? (
               displayedNotifications.map((notification: NotificationEventDto, index: number) => {
                 const isRead = isNotificationRead(notification);
