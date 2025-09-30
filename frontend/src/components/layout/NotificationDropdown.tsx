@@ -154,7 +154,7 @@ export default function NotificationDropdown({ isMobile = false }: NotificationD
         <div
           className={`absolute mt-2 bg-BG-0 border border-BG-1 rounded-lg shadow-lg z-50
             ${isNarrowScreen
-              ? 'top-10 left-1/2 -translate-x-1/2 w-[90vw] max-w-[360px]'
+              ? 'top-10 left-1/2 -translate-x-1/2 w-[70vw] max-w-[360px]'
               : 'top-12 right-0 w-80'}`}
           style={isNarrowScreen ? { position: 'fixed' } : {}}
           onMouseEnter={() => setIsHovering(true)}
