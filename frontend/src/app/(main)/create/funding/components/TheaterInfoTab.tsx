@@ -675,17 +675,30 @@ export default function TheaterInfoTab({ onNext, onPrev, fundingData, movieData,
                     -
                   </Button>
                   <Input
-                    type="number"
-                    value={participantCount}
+                    type="text"
+                    value={participantCount === 0 ? '' : participantCount}
                     onChange={(e) => {
-                      const value = Number(e.target.value);
-                      if (value >= 1 && value <= maxParticipants) {
-                        setParticipantCount(value);
+                      const value = e.target.value;
+
+                      // 빈 값인 경우 0으로 설정 (입력 중)
+                      if (value === '') {
+                        setParticipantCount(0);
+                        return;
+                      }
+
+                      const numValue = Number(value);
+                      // 숫자가 유효한 범위인 경우에만 업데이트
+                      if (!isNaN(numValue) && numValue >= 1 && numValue <= maxParticipants) {
+                        setParticipantCount(numValue);
+                      }
+                    }}
+                    onBlur={() => {
+                      // 포커스를 잃을 때 0이거나 빈 값이면 1로 설정
+                      if (participantCount === 0 || participantCount < 1) {
+                        setParticipantCount(1);
                       }
                     }}
                     className="flex-1 text-center border-BG-2 border-2 rounded-[8px]"
-                    min="0"
-                    max={maxParticipants}
                   />
                   <Button variant="secondary" size="md" onClick={handleIncreaseCount} disabled={participantCount >= maxParticipants}>
                     +
