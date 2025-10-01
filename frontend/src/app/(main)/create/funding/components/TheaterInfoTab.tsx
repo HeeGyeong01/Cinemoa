@@ -684,7 +684,7 @@ export default function TheaterInfoTab({ onNext, onPrev, fundingData, movieData,
                       }
                     }}
                     className="flex-1 text-center border-BG-2 border-2 rounded-[8px]"
-                    min="1"
+                    min="0"
                     max={maxParticipants}
                   />
                   <Button variant="secondary" size="md" onClick={handleIncreaseCount} disabled={participantCount >= maxParticipants}>
